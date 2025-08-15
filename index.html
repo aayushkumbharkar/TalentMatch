@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentMatch - AI-Powered Talent Matching</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .nav-item.active {
+            border-bottom: 3px solid #0D9488;
+            color: #1E3A8A;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm py-4 px-6 flex justify-between items-center sticky top-0 z-10">
+        <div class="flex items-center space-x-2">
+            <i class="fas fa-robot text-2xl text-blue-900"></i>
+            <h1 class="text-xl font-bold text-blue-900">TalentMatch</h1>
+        </div>
+        <div class="hidden md:flex space-x-8">
+            <a href="#" class="nav-item active" data-page="dashboard">Dashboard</a>
+            <a href="#" class="nav-item" data-page="details">Opportunity Details</a>
+            <a href="#" class="nav-item" data-page="analytics">Analytics</a>
+        </div>
+        <div class="flex items-center space-x-4">
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fas fa-bell text-gray-400"></i>
+                </div>
+                <span class="absolute top-0 right-0 h-2 w-2 rounded-full bg-teal-500"></span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Profile" class="w-8 h-8 rounded-full">
+                <span class="hidden md:inline text-sm font-medium">Sarah Johnson</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="md:hidden bg-white shadow-sm py-3 px-4 flex justify-around fixed bottom-0 w-full z-10">
+        <a href="#" class="flex flex-col items-center text-blue-900 nav-item active" data-page="dashboard">
+            <i class="fas fa-home"></i>
+            <span class="text-xs mt-1">Home</span>
+        </a>
+        <a href="#" class="flex flex-col items-center text-gray-500 nav-item" data-page="details">
+            <i class="fas fa-search"></i>
+            <span class="text-xs mt-1">Details</span>
+        </a>
+        <a href="#" class="flex flex-col items-center text-gray-500 nav-item" data-page="analytics">
+            <i class="fas fa-chart-bar"></i>
+            <span class="text-xs mt-1">Analytics</span>
+        </a>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page active fade-in px-4 md:px-8 py-6 md:py-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Welcome Section -->
+            <div class="mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-900 mb-2">Welcome back, Sarah!</h2>
+                <p class="text-gray-600">Here are your top AI-matched opportunities based on your profile.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <div class="bg-white rounded-lg shadow p-6 border-l-4 border-blue-900">
+                        <h3 class="font-semibold text-gray-700">AI Match Score</h3>
+                        <p class="text-3xl font-bold text-blue-900 mt-2">92%</p>
+                        <p class="text-sm text-gray-500 mt-1">+5% from last week</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6 border-l-4 border-teal-500">
+                        <h3 class="font-semibold text-gray-700">Active Applications</h3>
+                        <p class="text-3xl font-bold text-teal-500 mt-2">8</p>
+                        <p class="text-sm text-gray-500 mt-1">2 new this week</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6 border-l-4 border-blue-400">
+                        <h3 class="font-semibold text-gray-700">Saved Opportunities</h3>
+                        <p class="text-3xl font-bold text-blue-400 mt-2">14</p>
+                        <p class="text-sm text-gray-500 mt-1">Ready to apply</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="bg-white rounded-lg shadow p-6 mb-8">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div class="relative flex-grow">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-search text-gray-400"></i>
+                        </div>
+                        <input type="text"
+                            class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:ring-2 focus:ring-blue-900 focus:border-blue-900"
+                            placeholder="Search jobs, projects, companies...">
+                    </div>
+                    <div class="flex flex-col md:flex-row gap-3">
+                        <select
+                            class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-900 focus:border-blue-900">
+                            <option>All Categories</option>
+                            <option>Software Development</option>
+                            <option>Data Science</option>
+                            <option>Product Management</option>
+                            <option>UX/UI Design</option>
+                            <option>Marketing</option>
+                        </select>
+                        <select
+                            class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-900 focus:border-blue-900">
+                            <option>Any Location</option>
+                            <option>United States</option>
+                            <option>Europe</option>
+                            <option>Asia</option>
+                            <option>Remote</option>
+                        </select>
+                        <select
+                            class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-900 focus:border-blue-900">
+                            <option>Remote/Onsite</option>
+                            <option>Remote Only</option>
+                            <option>Onsite Only</option>
+                            <option>Hybrid</option>
+                        </select>
+                        <button class="bg-blue-900 hover:bg-blue-800 text-white px-4 py-2 rounded-lg transition-colors">
+                            Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Matches Section -->
+            <div class="mb-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-blue-900">Your Top AI Matches</h2>
+                    <a href="#" class="text-sm text-teal-500 hover:text-teal-700 font-medium">View all matches</a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Opportunity Card 1 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                        <div class="p-6">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span
+                                        class="inline-block px-2 py-1 text-xs font-semibold bg-teal-100 text-teal-800 rounded-full mb-2">95%
+                                        Match</span>
+                                    <h3 class="text-lg font-bold text-blue-900 mb-1">Senior UX Designer</h3>
+                                    <p class="text-gray-600 mb-3">Innovatech Solutions</p>
+                                </div>
+                                <i class="far fa-bookmark text-gray-300 hover:text-teal-500 cursor-pointer"></i>
+                            </div>
+                            <p class="text-gray-700 mb-4">Lead the design of our next-generation SaaS platform with a
+                                focus on accessibility and user experience.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-blue-50 text-blue-800 text-xs rounded-full">Figma</span>
+                                <span class="px-2 py-1 bg-blue-50 text-blue-800 text-xs rounded-full">User
+                                    Research</span>
+                                <span class="px-2 py-1 bg-blue-50 text-blue-800 text-xs rounded-full">Prototyping</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <i class="fas fa-map-marker-alt mr-1"></i>
+                                    <span>Remote • Full-time</span>
+                                </div>
+                                <button
+                                    class="bg-blue-900 hover:bg-blue-800 text-white px-4 py-2 rounded-lg text-sm transition-colors">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Opportunity Card 2 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                        <div class="p-6">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span
+                                        class="inline-block px-2 py-1 text-xs font-semibold bg-teal-100 text-teal-800 rounded-full mb-2">88%
+                                        Match</span>
+                                    <h3 class="text-lg font-bold text-blue-900 mb-1">Data Scientist</h3>
+                                    <p class="text-gray-600 mb-3">Global Analytics Inc.</p>
+                                </div>
+                                <i class="far fa-bookmark text-gray-300 hover:text-teal-500 cursor-pointer"></i>
+                            </div>
+                            <p class="text-gray-700 mb-4">Develop machine learning models to analyze customer behavior
+                                and improve business decision making.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-blue-50 text-blue-800 text-xs rounded-full">Python</span>
+                                <span class="px-2 py-1 bg-blue-50 text-blue-800 text-xs rounded-full">TensorFlow</span>
+                                <span class="px-2 py-1 bg-blue-50 text-blue-800 text-xs rounded-full">SQL</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <i class="fas fa-map-marker-alt mr-1"></i>
+                                    <span>New York • Hybrid</span>
+                                </div>
+                                <button
+                                    class="bg-blue-900 hover:bg-blue-800 text-white px-4 py-2 rounded-lg text-sm transition-colors">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Opportunity Card 3 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                        <div class="p-6">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span
+                                        class="inline-block px-2 py-1 text-xs font-semibold bg-teal-100 text-teal-800 rounded-full mb-2">91%
+                                        Match</span>
+                                    <h3 class="text-lg font-bold text-blue-900 mb-1">Product Manager</h3>
+                                    <p class="text-gray-600 mb-3">TechVision</p>
+                                </div>
+                                <i class="far fa-bookmark text-gray-300 hover:text-teal-500 cursor-pointer"></i>
+                            </div>
+                            <p class="text-gray-700 mb-4">Lead the development of our AI-powered analytics platform from
+                                conception to launch.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-blue-50 text-blue-800 text-xs rounded-full">Agile</span>
+                                <span class="px-2 py-1 bg-blue-50 text-blue-800 text-xs rounded-full">Roadmapping</span>
+                                <span class="px-2 py-1 bg-blue-50 text-blue-800 text-xs rounded-full">User
+                                    Stories</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <i class="fas fa-map-marker-alt mr-1"></i>
+                                    <span>San Francisco • Onsite</span>
+                                </div>
+                                <button
+                                    class="bg-blue-900 hover:bg-blue-800 text-white px-4 py-2 rounded-lg text-sm transition-colors">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div>
+                <h2 class="text-xl font-bold text-blue-900 mb-6">Recent Activity</h2>
+
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="divide-y divide-gray-200">
+                        <!-- Activity Item 1 -->
+                        <div class="p-4 hover:bg-gray-50 transition-colors">
+                            <div class="flex items-start">
+                                <div
+                                    class="flex-shrink-0 h-10 w-10 rounded-full bg-teal-100 flex items-center justify-center">
+                                    <i class="fas fa-check text-teal-500"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-900">Application submitted</p>
+                                    <p class="text-sm text-gray-500">Senior UX Designer at Innovatech Solutions</p>
+                                    <p class="text-xs text-gray-400 mt-1">2 hours ago</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Activity Item 2 -->
+                        <div class="p-4 hover:bg-gray-50 transition-colors">
+                            <div class="flex items-start">
+                                <div
+                                    class="flex-shrink-0 h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
+                                    <i class="fas fa-bolt text-blue-500"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-900">New match found</p>
+                                    <p class="text-sm text-gray-500">Data Engineer at DataSystems (92% match)</p>
+                                    <p class="text-xs text-gray-400 mt-1">5 hours ago</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Activity Item 3 -->
+                        <div class="p-4 hover:bg-gray-50 transition-colors">
+                            <div class="flex items-start">
+                                <div
+                                    class="flex-shrink-0 h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center">
+                                    <i class="fas fa-eye text-purple-500"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-900">Profile viewed</p>
+                                    <p class="text-sm text-gray-500">By hiring manager at TechVision</p>
+                                    <p class="text-xs text-gray-400 mt-1">1 day ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 px-4 py-3 text-right">
+                        <a href="#" class="text-sm font-medium text-teal-500 hover:text-teal-700">View all activity</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Page -->
+    <div id="details" class="page fade-in px-4 md:px-8 py-6 md:py-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Main Content -->
+                <div class="lg:w-2/3">
+                    <div class="bg-white rounded-lg shadow p-6 mb-6">
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <span
+                                    class="inline-block px-3 py-1 text-sm font-semibold bg-teal-100 text-teal-800 rounded-full mb-3">95%
+                                    Match</span>
+                                <h1 class="text-2xl font-bold text-blue-900 mb-2">Senior UX Designer</h1>
+                                <p class="text-lg text-gray-600 mb-4">Innovatech Solutions • <span
+                                        class="text-gray-500">Remote • Full-time</span></p>
+                                <div class="flex items-center text-sm text-gray-500">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    <span>Posted 3 days ago • Apply by June 15, 2023</span>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3">
+                                <button class="p-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700">
+                                    <i class="far fa-bookmark"></i>
+                                </button>
+                                <button class="p-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700">
+                                    <i class="fas fa-share-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-gray-200 pt-6 mb-6">
+                            <h2 class="text-xl font-bold text-blue-900 mb-4">Job Description</h2>
+                            <p class="text-gray-700 mb-4">We're looking for an experienced UX Designer to lead the
+                                design of our next-generation SaaS platform with a focus on accessibility and user
+                                experience. You'll work closely with product managers, engineers, and other designers to
+                                create intuitive, beautiful, and functional user experiences.</p>
+
+                            <h3 class="font-bold text-gray-800 mt-6 mb-3">Responsibilities:</h3>
+                            <ul class="list-disc pl-5 text-gray-700 space-y-2 mb-6">
+                                <li>Lead the end-to-end design process from discovery to delivery</li>
+                                <li>Conduct user research and usability testing to inform design decisions</li>
+                                <li>Create wireframes, prototypes, and high-fidelity designs</li>
+                                <li>Develop and maintain design systems and UI pattern libraries</li>
+                                <li>Collaborate with cross-functional teams to ensure design consistency</li>
+                                <li>Advocate for accessibility and inclusive design principles</li>
+                            </ul>
+
+                            <h3 class="font-bold text-gray-800 mt-6 mb-3">Requirements:</h3>
+                            <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                                <li>5+ years of experience in UX/UI design for digital products</li>
+                                <li>Strong portfolio demonstrating user-centered design solutions</li>
+                                <li>Proficiency with Figma, Sketch, or similar design tools</li>
+                                <li>Experience conducting user research and usability testing</li>
+                                <li>Knowledge of accessibility standards (WCAG)</li>
+                                <li>Excellent communication and collaboration skills</li>
+                            </ul>
+                        </div>
+
+                        <div class="border-t border-gray-200 pt-6 mb-6">
+                            <h2 class="text-xl font-bold text-blue-900 mb-4">Your Match Breakdown</h2>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium text-gray-700">Skills Match</span>
+                                        <span class="text-sm font-medium text-blue-900">98%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                        <div class="bg-teal-500 h-2.5 rounded-full" style="width: 98%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium text-gray-700">Experience Level</span>
+                                        <span class="text-sm font-medium text-blue-900">95%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                        <div class="bg-teal-500 h-2.5 rounded-full" style="width: 95%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium text-gray-700">Work Preferences</span>
+                                        <span class="text-sm font-medium text-blue-900">90%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                        <div class="bg-teal-500 h-2.5 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-sm font-medium text-gray-700">Company Culture</span>
+                                        <span class="text-sm font-medium text-blue-900">88%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                        <div class="bg-teal-500 h-2.5 rounded-full" style="width: 88%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-gray-200 pt-6">
+                            <button
+                                class="w-full bg-blue-900 hover:bg-blue-800 text-white py-3 px-4 rounded-lg font-medium transition-colors">
+                                Apply Now
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-xl font-bold text-blue-900 mb-4">About Innovatech Solutions</h2>
+                        <p class="text-gray-700 mb-4">Innovatech Solutions is a leading provider of enterprise SaaS
+                            solutions, helping businesses streamline their operations with cutting-edge technology.
+                            Founded in 2012, we've grown to serve over 1,000 customers worldwide with our innovative
+                            products.</p>
+                        <p class="text-gray-700 mb-4">Our team of 200+ employees across 15 countries is passionate about
+                            creating software that makes work easier, more efficient, and more enjoyable. We pride
+                            ourselves on our inclusive culture, commitment to work-life balance, and dedication to
+                            continuous learning.</p>
+                        <div class="grid grid-cols-2 gap-4 mt-6">
+                            <div>
+                                <p class="text-sm text-gray-500">Company size</p>
+                                <p class="font-medium">201-500 employees</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Founded</p>
+                                <p class="font-medium">2012</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Industry</p>
+                                <p class="font-medium">Enterprise Software</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Website</p>
+                                <a href="#" class="font-medium text-teal-500 hover:text-teal-700">innovatech.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="lg:w-1/3">
+                    <div class="bg-white rounded-lg shadow p-6 mb-6 sticky top-6">
+                        <h2 class="text-lg font-bold text-blue-900 mb-4">Similar Opportunities</h2>
+
+                        <div class="space-y-4">
+                            <!-- Similar Opportunity 1 -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:border-teal-300 transition-colors">
+                                <h3 class="font-bold text-blue-900 mb-1">UX Design Lead</h3>
+                                <p class="text-sm text-gray-600 mb-2">Digital Creations • Remote</p>
+                                <div class="flex justify-between items-center">
+                                    <span
+                                        class="text-xs font-semibold bg-teal-100 text-teal-800 px-2 py-1 rounded-full">89%
+                                        Match</span>
+                                    <button class="text-xs text-teal-500 hover:text-teal-700 font-medium">View</button>
+                                </div>
+                            </div>
+
+                            <!-- Similar Opportunity 2 -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:border-teal-300 transition-colors">
+                                <h3 class="font-bold text-blue-900 mb-1">Product Designer</h3>
+                                <p class="text-sm text-gray-600 mb-2">AppVantage • Hybrid</p>
+                                <div class="flex justify-between items-center">
+                                    <span
+                                        class="text-xs font-semibold bg-teal-100 text-teal-800 px-2 py-1 rounded-full">87%
+                                        Match</span>
+                                    <button class="text-xs text-teal-500 hover:text-teal-700 font-medium">View</button>
+                                </div>
+                            </div>
+
+                            <!-- Similar Opportunity 3 -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:border-teal-300 transition-colors">
+                                <h3 class="font-bold text-blue-900 mb-1">UI/UX Designer</h3>
+                                <p class="text-sm text-gray-600 mb-2">TechNova • San Francisco</p>
+                                <div class="flex justify-between items-center">
+                                    <span
+                                        class="text-xs font-semibold bg-teal-100 text-teal-800 px-2 py-1 rounded-full">84%
+                                        Match</span>
+                                    <button class="text-xs text-teal-500 hover:text-teal-700 font-medium">View</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <h2 class="text-lg font-bold text-blue-900 mb-4">Application Tips</h2>
+                            <div class="space-y-3">
+                                <div class="flex items-start">
+                                    <div class="flex-shrink-0 h-5 w-5 text-teal-500 mt-0.5">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <p class="ml-3 text-sm text-gray-700">Highlight your experience with enterprise SaaS
+                                        products</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="flex-shrink-0 h-5 w-5 text-teal-500 mt-0.5">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <p class="ml-3 text-sm text-gray-700">Showcase 1-2 portfolio pieces with complex
+                                        workflows</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="flex-shrink-0 h-5 w-5 text-teal-500 mt-0.5">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <p class="ml-3 text-sm text-gray-700">Mention any accessibility certification or
+                                        experience</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-lg font-bold text-blue-900 mb-4">Quick Actions</h2>
+                        <div class="space-y-3">
+                            <button
+                                class="w-full flex items-center justify-between px-4 py-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
+                                <span class="font-medium text-gray-700">Save Opportunity</span>
+                                <i class="fas fa-bookmark text-gray-400"></i>
+                            </button>
+                            <button
+                                class="w-full flex items-center justify-between px-4 py-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
+                                <span class="font-medium text-gray-700">Share with Network</span>
+                                <i class="fas fa-share-alt text-gray-400"></i>
+                            </button>
+                            <button
+                                class="w-full flex items-center justify-between px-4 py-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
+                                <span class="font-medium text-gray-700">View Company Profile</span>
+                                <i class="fas fa-building text-gray-400"></i>
+                            </button>
+                            <button
+                                class="w-full flex items-center justify-between px-4 py-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
+                                <span class="font-medium text-gray-700">Return to Dashboard</span>
+                                <i class="fas fa-arrow-left text-gray-400"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Page -->
+    <div id="analytics" class="page fade-in px-4 md:px-8 py-6 md:py-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-900 mb-2">Your TalentMatch Analytics</h2>
+                <p class="text-gray-600">Track your job search progress and optimize your profile based on insights.</p>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <p class="text-sm font-medium text-gray-500 mb-1">Total Matches</p>
+                    <p class="text-2xl font-bold text-blue-900">42</p>
+                    <p class="text-xs text-gray-500 mt-1">+12% from last month</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <p class="text-sm font-medium text-gray-500 mb-1">Applications Sent</p>
+                    <p class="text-2xl font-bold text-blue-900">18</p>
+                    <p class="text-xs text-gray-500 mt-1">5 in progress</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <p class="text-sm font-medium text-gray-500 mb-1">Interview Rate</p>
+                    <p class="text-2xl font-bold text-blue-900">33%</p>
+                    <p class="text-xs text-gray-500 mt-1">6 interviews scheduled</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <p class="text-sm font-medium text-gray-500 mb-1">Avg. Match Score</p>
+                    <p class="text-2xl font-bold text-blue-900">87%</p>
+                    <p class="text-xs text-gray-500 mt-1">Industry avg. 72%</p>
+                </div>
+            </div>
+
+            <!-- Main Charts -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Applications by Category -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-bold text-blue-900">Applications by Category</h3>
+                        <select
+                            class="border border-gray-300 rounded-lg px-2 py-1 text-sm focus:ring-2 focus:ring-blue-900 focus:border-blue-900">
+                            <option>Last 30 Days</option>
+                            <option>Last 60 Days</option>
+                            <option>Last 90 Days</option>
+                        </select>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Skill Match Distribution -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-bold text-blue-900">Skill Match Distribution</h3>
+                        <select
+                            class="border border-gray-300 rounded-lg px-2 py-1 text-sm focus:ring-2 focus:ring-blue-900 focus:border-blue-900">
+                            <option>All Skills</option>
+                            <option>Technical Skills</option>
+                            <option>Soft Skills</option>
+                        </select>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="skillChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Metrics -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                <!-- Weekly Activity -->
+                <div class="bg-white rounded-lg shadow p-6 lg:col-span-2">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-bold text-blue-900">Weekly Activity</h3>
+                        <select
+                            class="border border-gray-300 rounded-lg px-2 py-1 text-sm focus:ring-2 focus:ring-blue-900 focus:border-blue-900">
+                            <option>Last 4 Weeks</option>
+                            <option>Last 8 Weeks</option>
+                            <option>This Year</option>
+                        </select>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Skills in Demand -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h3 class="text-lg font-bold text-blue-900 mb-4">Top Skills in Demand</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">Figma</span>
+                                <span class="text-sm font-medium text-blue-900">68%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-teal-500 h-2 rounded-full" style="width: 68%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">User Research</span>
+                                <span class="text-sm font-medium text-blue-900">59%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-teal-500 h-2 rounded-full" style="width: 59%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">Prototyping</span>
+                                <span class="text-sm font-medium text-blue-900">54%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-teal-500 h-2 rounded-full" style="width: 54%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">Accessibility</span>
+                                <span class="text-sm font-medium text-blue-900">47%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-teal-500 h-2 rounded-full" style="width: 47%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700">Design Systems</span>
+                                <span class="text-sm font-medium text-blue-900">42%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-teal-500 h-2 rounded-full" style="width: 42%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="mt-6 w-full text-center text-sm font-medium text-teal-500 hover:text-teal-700">
+                        View all skills analysis
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profile Strength -->
+            <div class="bg-white rounded-lg shadow p-6 mb-8">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-blue-900">Your Profile Strength</h3>
+                        <p class="text-sm text-gray-600">Complete your profile to get better matches</p>
+                    </div>
+                    <span class="text-lg font-bold text-blue-900">78% Complete</span>
+                </div>
+
+                <div class="w-full bg-gray-200 rounded-full h-3 mb-6">
+                    <div class="bg-teal-500 h-3 rounded-full" style="width: 78%"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 h-5 w-5 text-teal-500 mr-2">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <span class="text-sm">Work Experience</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 h-5 w-5 text-teal-500 mr-2">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <span class="text-sm">Education</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 h-5 w-5 text-yellow-500 mr-2">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <span class="text-sm">Skills (3/5 recommended)</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 h-5 w-5 text-red-500 mr-2">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <span class="text-sm">Portfolio Missing</span>
+                    </div>
+                </div>
+
+                <button
+                    class="mt-6 bg-blue-900 hover:bg-blue-800 text-white py-2 px-4 rounded-lg text-sm font-medium transition-colors">
+                    Complete Your Profile
+                </button>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <h3 class="text-lg font-bold text-blue-900 mb-4">AI Recommendations</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Recommendation 1 -->
+                    <div class="border border-gray-200 rounded-lg p-4 hover:border-teal-300 transition-colors">
+                        <div class="flex items-center mb-3">
+                            <div
+                                class="flex-shrink-0 h-10 w-10 rounded-full bg-teal-100 flex items-center justify-center mr-3">
+                                <i class="fas fa-graduation-cap text-teal-500"></i>
+                            </div>
+                            <h4 class="font-bold text-blue-900">Add 2 more skills</h4>
+                        </div>
+                        <p class="text-sm text-gray-700 mb-3">Profiles with 5+ skills receive 40% more matches. Consider
+                            adding "User Testing" and "Interaction Design".</p>
+                        <button class="text-sm text-teal-500 hover:text-teal-700 font-medium">Add Skills</button>
+                    </div>
+
+                    <!-- Recommendation 2 -->
+                    <div class="border border-gray-200 rounded-lg p-4 hover:border-teal-300 transition-colors">
+                        <div class="flex items-center mb-3">
+                            <div
+                                class="flex-shrink-0 h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center mr-3">
+                                <i class="fas fa-file-alt text-purple-500"></i>
+                            </div>
+                            <h4 class="font-bold text-blue-900">Upload portfolio</h4>
+                        </div>
+                        <p class="text-sm text-gray-700 mb-3">Candidates with portfolios are 3x more likely to get
+                            interviews. Showcase 3-5 of your best projects.</p>
+                        <button class="text-sm text-teal-500 hover:text-teal-700 font-medium">Upload Now</button>
+                    </div>
+
+                    <!-- Recommendation 3 -->
+                    <div class="border border-gray-200 rounded-lg p-4 hover:border-teal-300 transition-colors">
+                        <div class="flex items-center mb-3">
+                            <div
+                                class="flex-shrink-0 h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                <i class="fas fa-search text-blue-500"></i>
+                            </div>
+                            <h4 class="font-bold text-blue-900">Expand search</h4>
+                        </div>
+                        <p class="text-sm text-gray-700 mb-3">Adding 2 more locations could increase your matches by
+                            25%. Consider "Austin" and "Boston".</p>
+                        <button class="text-sm text-teal-500 hover:text-teal-700 font-medium">Adjust
+                            Preferences</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                // Remove active class from all nav items
+                document.querySelectorAll('.nav-item').forEach(navItem => {
+                    navItem.classList.remove('active');
+                    navItem.classList.add('text-gray-500');
+                    if (!navItem.querySelector('i')) {
+                        navItem.classList.remove('text-blue-900');
+                    }
+                });
+
+                // Add active class to clicked nav item
+                this.classList.add('active');
+                this.classList.remove('text-gray-500');
+                if (!this.querySelector('i')) {
+                    this.classList.add('text-blue-900');
+                }
+
+                // Hide all pages
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+
+                // Show selected page
+                const pageId = this.getAttribute('data-page');
+                document.getElementById(pageId).classList.add('active');
+            });
+        });
+
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function () {
+            // Applications by Category Chart
+            const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+            const categoryChart = new Chart(categoryCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['UX Design', 'Product Management', 'Data Science', 'Software Dev', 'Marketing'],
+                    datasets: [{
+                        label: 'Applications',
+                        data: [8, 4, 3, 2, 1],
+                        backgroundColor: [
+                            '#0D9488',
+                            '#1E3A8A',
+                            '#0D9488',
+                            '#1E3A8A',
+                            '#0D9488'
+                        ],
+                        borderColor: [
+                            '#0D9488',
+                            '#1E3A8A',
+                            '#0D9488',
+                            '#1E3A8A',
+                            '#0D9488'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 2
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            // Skill Match Distribution Chart
+            const skillCtx = document.getElementById('skillChart').getContext('2d');
+            const skillChart = new Chart(skillCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['90-100%', '80-89%', '70-79%', '60-69%', 'Below 60%'],
+                    datasets: [{
+                        data: [12, 18, 7, 3, 2],
+                        backgroundColor: [
+                            '#1E3A8A',
+                            '#0D9488',
+                            '#3B82F6',
+                            '#10B981',
+                            '#D1FAE5'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right'
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+
+            // Weekly Activity Chart
+            const activityCtx = document.getElementById('activityChart').getContext('2d');
+            const activityChart = new Chart(activityCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [
+                        {
+                            label: 'Matches',
+                            data: [8, 12, 10, 14],
+                            borderColor: '#1E3A8A',
+                            backgroundColor: 'rgba(30, 58, 138, 0.05)',
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: 'Applications',
+                            data: [3, 5, 4, 6],
+                            borderColor: '#0D9488',
+                            backgroundColor: 'rgba(13, 148, 136, 0.05)',
+                            tension: 0.3,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+
+            // Bookmark toggle functionality
+            document.querySelectorAll('.fa-bookmark').forEach(icon => {
+                icon.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    if (this.classList.contains('far')) {
+                        this.classList.remove('far');
+                        this.classList.add('fas', 'text-teal-500');
+                    } else {
+                        this.classList.add('far');
+                        this.classList.remove('fas', 'text-teal-500');
+                    }
+                });
+            });
+
+            // Card click functionality
+            document.querySelectorAll('.card-hover').forEach(card => {
+                card.addEventListener('click', function () {
+                    // Remove active class from all nav items
+                    document.querySelectorAll('.nav-item').forEach(navItem => {
+                        navItem.classList.remove('active');
+                        navItem.classList.add('text-gray-500');
+                        if (!navItem.querySelector('i')) {
+                            navItem.classList.remove('text-blue-900');
+                        }
+                    });
+
+                    // Add active class to details nav item
+                    const detailsNav = document.querySelector('[data-page="details"]');
+                    detailsNav.classList.add('active');
+                    detailsNav.classList.remove('text-gray-500');
+                    detailsNav.classList.add('text-blue-900');
+
+                    // Hide all pages
+                    document.querySelectorAll('.page').forEach(page => {
+                        page.classList.remove('active');
+                    });
+
+                    // Show details page
+                    document.getElementById('details').classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
